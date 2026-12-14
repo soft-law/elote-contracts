@@ -441,6 +441,11 @@ settings through Squads: `set-fx-feeder --address`, `set-fix-bounds`, `set-max-l
 --bps`, `set-outstanding-cap --usdc`, `set-cotejo-keys --keys <a,b,c|none>` (decision 56), `reject-line
 --line-id`, `resume`.
 
+`scripts/redeem.ts --pool <address> --holder-keypair <path> [--shares <n>|all]` redeems a holder's
+shares at the current NAV. It simulates first, prints what the redemption pays and sends with that
+amount as the floor; the vault pays at most what it holds (`InsufficientLiquidity` above it).
+`--holder <address> --dry-run` needs no key and sends nothing.
+
 `scripts/draw.ts --pool <address> --line-id <n> --borrower-keypair <path> --amount <MXN>` draws one
 tranche and mints its pagaré, with `--signature-method wallet|psc|efirma`; psc and efirma need
 `--cert-fingerprint` and `--cert-salt`, and the draw records `sha256(salt || fingerprint)`, never the
