@@ -13,11 +13,14 @@
 //                                            (decision 56); "none" clears them and draws need no co-signer.
 //                                            Replaces the whole set; also while the pool is paused
 //   --op reject-line --line-id <n>           close a requested line; its rent returns to the payer
+//   --op cancel-line --line-id <n>           clear an approved line nobody drew (Cancelled, terminal)
 //   --op resume                              resume a paused pool
 //
 // Demo on Solana devnet with test assets. Not an offer of securities.
 import { type Address, type Instruction, address } from "@solana/kit";
 import {
+  LineStatus,
+  getCancelLineInstructionAsync,
   getRejectLineInstructionAsync,
   getResumeInstructionAsync,
   getSetCotejoKeysInstructionAsync,
@@ -85,6 +88,15 @@ switch (op) {
     if (!/^\d+$/.test(raw)) fail("--line-id must be a whole number");
     const { line, data } = await loadLine(c, poolAddress, BigInt(raw));
     ix = await getRejectLineInstructionAsync({ ...common, line, payer: data.payer });
+    break;
+  }
+  case "cancel-line": {
+    const raw = required("line-id");
+    if (!/^\d+$/.test(raw)) fail("--line-id must be a whole number");
+    const { line, data } = await loadLine(c, poolAddress, BigInt(raw));
+    // Refused here, before any proposal: the program only cancels an approved line with nothing drawn.
+    if (data.status !== LineStatus.Approved || data.drawn !== 0n) fail(`line ${raw} is not an approved, undrawn line`);
+    ix = await getCancelLineInstructionAsync({ ...common, line });
     break;
   }
   case "resume":

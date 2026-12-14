@@ -439,7 +439,7 @@ feeder with `--feeder-keypair`.
 `scripts/council-propose.ts --pool <address> --op <op>` runs one council decision on the pool's
 settings through Squads: `set-fx-feeder --address`, `set-fix-bounds`, `set-max-line-bps
 --bps`, `set-outstanding-cap --usdc`, `set-cotejo-keys --keys <a,b,c|none>` (decision 56), `reject-line
---line-id`, `resume`.
+--line-id`, `cancel-line --line-id` (an approved line nobody drew), `resume`.
 
 `scripts/draw.ts --pool <address> --line-id <n> --borrower-keypair <path> --amount <MXN>` draws one
 tranche and mints its pagaré, with `--signature-method wallet|psc|efirma`; psc and efirma need
