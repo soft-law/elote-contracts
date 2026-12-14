@@ -17,7 +17,7 @@
     "test:client": "tsx --test clients/js/test/*.test.ts"
   },
   "devDependencies": {
-    "@codama/nodes-from-anchor": "^1.5.6",
+    "@codama/nodes-from-anchor": "^1.5.7",
     "@codama/renderers-js": "^2.7.0",
     "@metaplex-foundation/mpl-token-metadata": "^3.4.0",
     "@metaplex-foundation/umi": "^1.6.0",
